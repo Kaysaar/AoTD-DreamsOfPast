@@ -30,6 +30,7 @@ import java.util.Map;
 
 
 public class CryosleeperStructureOptionProvider extends BaseStableStructureOptionProvider {
+    public static final Object REPAIR = new Object();
     public static final Object MEMORIAL = new Object();
     public static final Object SCRAP = new Object();
     public static final String MEMORIAL_FLAG = "$aotd_cryosleeper_memorial";
@@ -130,8 +131,14 @@ public class CryosleeperStructureOptionProvider extends BaseStableStructureOptio
 
     @Override
     public List<StructureOptionData> getStructureOptions(AoTDStableStructureImpl structure) {
-        if (structure == null || !canResolve(structure.getCurrentlyTiedEntity())) return null;
+        if (structure == null) return null;
         SectorEntityToken entity = structure.getCurrentlyTiedEntity();
+        if (structure instanceof ArkImpl && structure.isPlayerOwned() && !entity.isExpired()
+                && entity.getMemoryWithoutUpdate().getBoolean("$aotd_hod_damagedArk")) {
+            if (ArkRepairContract.getActive() != null) return null;
+            return List.of(new StructureOptionData("Start Restoration", REPAIR, structure, this));
+        }
+        if (!canResolve(entity)) return null;
         ArrayList<StructureOptionData> options = new ArrayList<>();
 
         StructureOptionData memorial = new StructureOptionData("Create a Memorial...", MEMORIAL, structure, this);
@@ -192,6 +199,10 @@ public class CryosleeperStructureOptionProvider extends BaseStableStructureOptio
     public void createTooltip(StructureOptionData opt, TooltipMakerAPI tooltip, float width) {
         if (opt == null || opt.structure == null) return;
         SectorEntityToken entity = opt.structure.getCurrentlyTiedEntity();
+        if (opt.id == REPAIR) {
+            tooltip.addPara("Restoring the Ark will bring its damaged systems back online so its remaining passengers can be awakened.", 0f);
+            return;
+        }
         if (!canResolve(entity)) return;
 
         if (opt.id == MEMORIAL) {
@@ -216,8 +227,12 @@ public class CryosleeperStructureOptionProvider extends BaseStableStructureOptio
     @Override
     public void optionSelected(StructureOptionData opt, StableStructureWidget widget) {
         if (opt == null || opt.structure == null || widget == null) return;
-        if (opt.id != MEMORIAL && opt.id != SCRAP) return;
         SectorEntityToken entity = opt.structure.getCurrentlyTiedEntity();
+        if (opt.id == REPAIR) {
+            AshMisc.initPopUpDialog(new ArkRestorationDialog(entity, widget), 800f, 280f);
+            return;
+        }
+        if (opt.id != MEMORIAL && opt.id != SCRAP) return;
         if (!canResolve(entity) || opt.id == SCRAP && !canScrap(entity)) return;
         boolean scrap = opt.id == SCRAP;
         AshMisc.initPopUpDialog(new CryosleeperDispositionDialog(entity, scrap, widget),

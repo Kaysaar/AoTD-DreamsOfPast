@@ -10,6 +10,17 @@ import data.scripts.models.TimelineEventType;
 import java.awt.*;
 
 public class ArkWitnessedEvent extends BaseFactionTimelineEvent {
+    public static final String FLAG = "$aotd_timeline_ark_witnessed";
+
+    public static void registerHistory() {
+        ArrivalMilestone.ARK.registerHistory();
+    }
+
+    @Override
+    public boolean grantsXPOnOccurrence() {
+        return false;
+    }
+
     public String name;
 
     public ArkWitnessedEvent(String starSystemName) {

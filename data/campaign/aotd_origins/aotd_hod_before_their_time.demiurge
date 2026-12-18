@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "name": "Before Their Time",
+  "mods": {
+    "aotd_hod": "AoTD - Hands of Demiurge",
+    "aotd_theory_of_toolbox": "AoTD - Theory of Toolbox",
+    "Cryo_but_better": "AoTD - Dreams of Past"
+  },
+  "system": {
+    "name": "Matins",
+    "faction": "First Watch",
+    "nebulaSeed": "68412035",
+    "preserveSystemCenter": false,
+    "stars": [
+      "star_orange_giant",
+      "star_red_dwarf"
+    ],
+    "starNames": [
+      "",
+      ""
+    ],
+    "starPlacements": [
+      {
+        "kind": "star",
+        "type": "star_orange_giant",
+        "x": 0,
+        "y": 0,
+        "radius": 0,
+        "structureCost": 0,
+        "tags": []
+      },
+      {
+        "kind": "star",
+        "type": "star_red_dwarf",
+        "x": 18500,
+        "y": 0,
+        "radius": 0,
+        "structureCost": 0,
+        "tags": [],
+        "placementFocus": "star",
+        "orbitStar": 0
+      }
+    ],
+    "bodies": [
+      {
+        "kind": "planet",
+        "type": "arid",
+        "name": "Rousing",
+        "x": 6200,
+        "y": 0,
+        "radius": 0,
+        "structureCost": 0,
+        "tags": [],
+        "colony": {
+          "size": 3,
+          "industries": [
+            {
+              "id": "population",
+              "cost": 0
+            },
+            {
+              "id": "spaceport",
+              "cost": 0
+            }
+          ],
+          "conditions": [
+            "habitable",
+            "ore_sparse"
+          ]
+        },
+        "orbitStar": 0
+      },
+      {
+        "kind": "planet",
+        "type": "lava",
+        "name": "Cinder",
+        "x": 0,
+        "y": 2200,
+        "radius": 0,
+        "structureCost": 0,
+        "tags": [],
+        "conditions": [
+          "ore_abundant"
+        ],
+        "orbitStar": 0
+      },
+      {
+        "kind": "planet",
+        "type": "rocky_metallic",
+        "name": "Clinker",
+        "x": 420,
+        "y": 9460,
+        "radius": 0,
+        "structureCost": 0,
+        "tags": [],
+        "conditions": [
+          "no_atmosphere",
+          "ore_moderate"
+        ],
+        "focusBody": 5
+      },
+      {
+        "kind": "planet",
+        "type": "barren",
+        "name": "Sill",
+        "x": 17000,
+        "y": 2000,
+        "radius": 0,
+        "structureCost": 0,
+        "tags": [],
+        "conditions": [
+          "no_atmosphere"
+        ],
+        "orbitStar": 1
+      },
+      {
+        "kind": "planet",
+        "type": "barren_venuslike",
+        "name": "Ochre",
+        "x": 2400,
+        "y": -3200,
+        "radius": 0,
+        "structureCost": 0,
+        "tags": [],
+        "conditions": [
+          "ore_sparse"
+        ],
+        "orbitStar": 0
+      },
+      {
+        "kind": "planet",
+        "type": "gas_giant",
+        "name": "Thresher",
+        "x": 0,
+        "y": 8900,
+        "radius": 0,
+        "structureCost": 0,
+        "tags": [],
+        "conditions": [
+          "volatiles_diffuse"
+        ],
+        "orbitStar": 0
+      },
+      {
+        "kind": "planet",
+        "type": "cryovolcanic",
+        "name": "Rime",
+        "x": -1000,
+        "y": 8900,
+        "radius": 0,
+        "structureCost": 0,
+        "tags": [],
+        "conditions": [
+          "ore_moderate"
+        ],
+        "focusBody": 5
+      },
+      {
+        "kind": "planet",
+        "type": "ice_giant",
+        "name": "Pall",
+        "x": 22100,
+        "y": -4800,
+        "radius": 0,
+        "structureCost": 0,
+        "tags": [],
+        "conditions": [
+          "volatiles_trace"
+        ],
+        "orbitStar": 1
+      },
+      {
+        "kind": "planet",
+        "type": "frozen",
+        "name": "Vigil",
+        "x": 21540,
+        "y": -4380,
+        "radius": 0,
+        "structureCost": 0,
+        "tags": [],
+        "conditions": [
+          "thin_atmosphere"
+        ],
+        "focusBody": 7
+      },
+      {
+        "kind": "planet",
+        "type": "frozen2",
+        "name": "Stillwatch",
+        "x": 22100,
+        "y": -5900,
+        "radius": 0,
+        "structureCost": 0,
+        "tags": [],
+        "conditions": [
+          "ore_sparse"
+        ],
+        "focusBody": 7
+      }
+    ],
+    "tabs": []
+  },
+  "illustration": "aotd_ark",
+  "summary": "A fault in the Ark woke a few thousand passengers before their time.",
+  "description": "The wake signal came from a failing bus in the Ark\u2019s cryogenic control room. By the time the automated systems isolated the fault, a few thousand berths had opened. The passengers took the landing craft down to Rousing. At dusk they can still see the Ark pass overhead, carrying everyone they left asleep."
+}

@@ -10,6 +10,17 @@ import data.scripts.models.TimelineEventType;
 import java.awt.*;
 
 public class CryosleeperWitnesedEvent extends BaseFactionTimelineEvent {
+    public static final String FLAG = "$aotd_timeline_cryosleeper_witnessed";
+
+    public static void registerHistory() {
+        ArrivalMilestone.CRYOSLEEPER.registerHistory();
+    }
+
+    @Override
+    public boolean grantsXPOnOccurrence() {
+        return false;
+    }
+
     public String name;
 
     public CryosleeperWitnesedEvent(String starSystemName) {

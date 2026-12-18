@@ -1,5 +1,8 @@
 package data.plugins;
 
+import data.demiurge.BeforeTheirTime;
+import data.demiurge.BeforeTheirTimeOriginHandler;
+import data.timeline.ArrivalMilestone;
 import com.fs.starfarer.api.BaseModPlugin;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
@@ -30,8 +33,26 @@ public class AodCryosleeperPLugin extends BaseModPlugin {
     public static float sizeArk = 8;
 
     @Override
+    public void onApplicationLoad() {
+        if (Global.getSettings().getModManager().isModEnabled("aotd_hod")) BeforeTheirTimeOriginHandler.register();
+        if (Global.getSettings().getModManager().isModEnabled("aotd_sop")) {
+            for (ArrivalMilestone milestone : ArrivalMilestone.values()) milestone.registerHistory();
+        }
+    }
+
+    public static boolean isBeforeTheirTime() {
+        var memory = Global.getSector().getPlayerMemoryWithoutUpdate();
+        if (memory.contains("$aotd_hod_originId")) return memory.is("$aotd_hod_originId", BeforeTheirTime.ID);
+        return memory.getBoolean(BeforeTheirTime.RESERVED_ARK);
+    }
+
+    @Override
     public void onNewGameAfterProcGen() {
         super.onNewGameAfterProcGen();
+        if (isBeforeTheirTime()) {
+            Global.getSector().getPlayerMemoryWithoutUpdate().set(BeforeTheirTime.RESERVED_ARK, true);
+            return;
+        }
         List<StarSystemAPI> starSystemAPIS = Global.getSector().getStarSystems();
         Collections.shuffle(starSystemAPIS);
         for (StarSystemAPI starSystem : starSystemAPIS) {
@@ -71,6 +92,10 @@ public class AodCryosleeperPLugin extends BaseModPlugin {
 
     public void onGameLoad(boolean newGame) {
         setListenersIfNeeded();
+        if (!newGame && Global.getSettings().getModManager().isModEnabled("aotd_hod")) BeforeTheirTime.repairSave();
+        if (Global.getSettings().getModManager().isModEnabled("aotd_sop") && isBeforeTheirTime()) {
+            BeforeTheirTime.recordHistory();
+        }
         if(Global.getSector().getMemory().is("$aotd_fix_dope",false)){
             Global.getSector().getMemory().set("$aotd_fix_dope",true);
             boolean isThereExistingIntel = false;

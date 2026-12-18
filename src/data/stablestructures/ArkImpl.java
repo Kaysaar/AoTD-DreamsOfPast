@@ -93,6 +93,14 @@ public class ArkImpl extends AoTDStableStructureImpl {
             tooltip.addPara("Status: %s", 5f, Misc.getNegativeHighlightColor(), "Currently deploying - re-awakening unavailable");
             return;
         }
+        if (memory.getBoolean("$aotd_hod_damagedArk")) {
+            tooltip.addPara("The Ark must be repaired before its passengers can be awakened.", 5f);
+            ArkRepairContract repairs = ArkRepairContract.getActive();
+            if (repairs != null) {
+                tooltip.addPara("Restoration materials delivered: %s", 5f, Misc.getHighlightColor(), repairs.percentDelivered() + "%");
+            }
+            return;
+        }
         if (!memory.getBoolean("$defenderFleetDefeated")) {
             if (memory.getBoolean("$hasDefenders")) {
                 tooltip.addPara("Status: %s", 5f, Misc.getNegativeHighlightColor(), "Automated defenses active - guardian fleet must be defeated");

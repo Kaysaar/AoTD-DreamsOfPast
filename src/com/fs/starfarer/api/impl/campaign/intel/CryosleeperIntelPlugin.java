@@ -1,5 +1,6 @@
 package com.fs.starfarer.api.impl.campaign.intel;
 
+import data.timeline.ArrivalMilestone;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
@@ -17,10 +18,6 @@ import com.fs.starfarer.api.ui.Alignment;
 import com.fs.starfarer.api.ui.SectorMapAPI;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import com.fs.starfarer.api.util.Misc;
-import data.scripts.managers.AoTDFactionManager;
-import data.scripts.models.BaseFactionTimelineEvent;
-import data.timeline.ArkWitnessedEvent;
-import data.timeline.CryosleeperWitnesedEvent;
 import org.lwjgl.util.vector.Vector2f;
 
 import java.awt.*;
@@ -304,12 +301,8 @@ public class CryosleeperIntelPlugin extends BaseIntelPlugin{
             getPlugin().getMovement().moveToLocation(parkingOrbit.getLocation());
             float speed = cryosleeper.getVelocity().length();
             float dist = Misc.getDistance(parkingOrbit, cryosleeper);
-            if(!Global.getSector().getMemoryWithoutUpdate().is("$aotd_timeline_cryosleeper_witnessed",true)){
-                if(Global.getSettings().getModManager().isModEnabled("aotd_sop")){
-                    BaseFactionTimelineEvent event = new CryosleeperWitnesedEvent(this.destination.getName());
-                    AoTDFactionManager.getInstance().addEventToTimeline(event);
-                    Global.getSector().getMemoryWithoutUpdate().set("$aotd_timeline_cryosleeper_witnessed",true);
-                }
+            if (Global.getSettings().getModManager().isModEnabled("aotd_sop")) {
+                ArrivalMilestone.CRYOSLEEPER.record(destination);
             }
             boolean overshot = Misc.isInArc(cryosleeper.getFacing(), 270f,
                     cryosleeper.getLocation(), parkingOrbit.getLocation());

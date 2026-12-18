@@ -166,6 +166,7 @@ public class ArkCMD extends BaseCommandPlugin{
         }
         else{
             ArkIntelPlugin intel = ArkIntelPlugin.get(ArkCMD.this.entity);
+            if (entity.getMemoryWithoutUpdate().getBoolean("$aotd_hod_damagedArk")) return;
             Global.getSector().getPlayerFleet().getCargo().removeCommodity(Commodities.RARE_METALS,1000);
             if (intel != null) {
                 intel.activate();
@@ -175,6 +176,11 @@ public class ArkCMD extends BaseCommandPlugin{
     }
 
     public void printCost() {
+        if (entity.getMemoryWithoutUpdate().getBoolean("$aotd_hod_damagedArk")) {
+            options.clearOptions();
+            options.addOption("Leave", "defaultLeave");
+            return;
+        }
         if(entity.getCustomEntityType().equals("ark")){
             text.addPara("Our technicians indicate, to reactive engines of Ark we will need substantial amount of transplutonics.");
             Misc.showCost(text, null, null, getResources(), getQuantities());
@@ -209,6 +215,7 @@ public class ArkCMD extends BaseCommandPlugin{
     }
 
     public void removeActivationCosts() {
+        if (entity.getMemoryWithoutUpdate().getBoolean("$aotd_hod_damagedArk")) return;
         CargoAPI cargo = playerCargo;
         String [] res = getResources();
         int [] quantities = getQuantities();
@@ -220,6 +227,7 @@ public class ArkCMD extends BaseCommandPlugin{
     }
 
     public boolean canActivate() {
+        if (entity.getMemoryWithoutUpdate().getBoolean("$aotd_hod_damagedArk")) return false;
         if (DebugFlags.OBJECTIVES_DEBUG) {
             return true;
         }
